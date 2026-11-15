@@ -2,14 +2,17 @@ package com.erp.core.entity.customer;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import jakarta.validation.Valid;
 import java.util.List;
 import com.erp.core.entity.common.Address;
 
 public class CreateCustomerRequest {
 
 	@NotBlank(message = "Customer name is required")
+	@Size(min = 2, max = 100, message = "Customer name must be between 2 and 100 characters")
 	private String customerName;
 
 	@NotBlank(message = "Email is required")
@@ -21,9 +24,12 @@ public class CreateCustomerRequest {
 	private String mobileNo;
 
 	@NotBlank(message = "GST number is required")
+	@Size(min = 2, max = 20, message = "GST number must be between 2 and 20 characters")
 	private String gstNo;
 
 	@NotNull(message = "Address is required")
+	@NotEmpty(message = "At least one address is required")
+	@Valid
 	private List<Address> address = new java.util.ArrayList<>();
 
 	public String getCustomerName() {

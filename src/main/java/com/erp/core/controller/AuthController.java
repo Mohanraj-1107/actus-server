@@ -18,6 +18,7 @@ import com.erp.core.entity.organization.LoginResponse;
 import com.erp.core.service.OrgService;
 
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseCookie;
 
 @RestController
@@ -42,7 +43,7 @@ public class AuthController {
 	}
 
 	@PostMapping("/login")
-	public ResponseEntity<Object> login(@RequestBody LoginRequest loginRequest, HttpServletResponse response) throws Exception {
+	public ResponseEntity<Object> login(@Valid @RequestBody LoginRequest loginRequest, HttpServletResponse response) throws Exception {
 		AuthResult result = orgService.login(loginRequest);
 		if (result.accessToken() != null) {
 			response.addHeader("Set-Cookie", cookie("access_token", result.accessToken(), accessTokenExpiryMs, "/erp/api").toString());

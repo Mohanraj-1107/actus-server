@@ -3,6 +3,7 @@ package com.erp.core.entity.sale;
 import java.time.Instant;
 import java.util.List;
 
+import jakarta.validation.constraints.Size;
 import jakarta.validation.Valid;
 
 public class UpdateSaleRequest {
@@ -11,6 +12,7 @@ public class UpdateSaleRequest {
 
 	private Instant purchasedDate;
 
+	@Size(min = 1, max = 150, message = "Sale must contain between 1 and 150 items")
 	@Valid
 	private List<SaleItemRequest> items;
 

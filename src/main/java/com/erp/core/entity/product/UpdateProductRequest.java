@@ -1,5 +1,7 @@
 package com.erp.core.entity.product;
 
+import jakarta.validation.constraints.DecimalMax;
+import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Size;
 
 public class UpdateProductRequest {
@@ -10,10 +12,21 @@ public class UpdateProductRequest {
 	@Size(min = 1, max = 100, message = "Product name must be between 1 and 100 characters")
 	private String productName;
 
+	@DecimalMin(value = "0.0", inclusive = false, message = "Purchase price must be greater than 0")
+	@DecimalMax(value = "10000000", message = "Purchase price cannot exceed 10,000,000")
 	private Double purchasePrice;
+
+	@DecimalMin(value = "0.0", inclusive = false, message = "Selling price must be greater than 0")
+	@DecimalMax(value = "10000000", message = "Selling price cannot exceed 10,000,000")
 	private Double sellingPrice;
+
+	@DecimalMin(value = "0.0", message = "Tax rate cannot be negative")
+	@DecimalMax(value = "100.0", message = "Tax rate cannot exceed 100")
 	private Double taxRate;
+
+	@DecimalMin(value = "0.0", message = "Minimum stock cannot be negative")
 	private Double minimumStock;
+
 	private Unit unit;
 
 	public String getProductCode() { return productCode; }

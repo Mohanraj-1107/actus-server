@@ -5,9 +5,11 @@ import java.util.List;
 import com.erp.core.entity.common.Address;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import jakarta.validation.Valid;
 
 public class CreateOrgRequest {
 	
@@ -24,6 +26,8 @@ public class CreateOrgRequest {
 	private String orgPassword;
 	
 	@NotNull(message="Address is required")
+	@NotEmpty(message = "At least one address is required")
+	@Valid
 	private List<Address> address;
 	
 	@NotBlank(message="Mobile No is required")

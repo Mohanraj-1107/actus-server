@@ -3,6 +3,7 @@ package com.erp.core.entity.common;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -10,21 +11,25 @@ import lombok.Setter;
 @Getter
 @Setter
 public class Address {
-	
+
+	@NotBlank(message = "City is required")
 	@Column(nullable = false)
 	private String city;
-	
+
+	@NotBlank(message = "Street is required")
 	@Column(nullable = false)
 	private String street;
-	
+
+	@NotBlank(message = "District is required")
 	@Column(nullable = false)
 	private String district;
-	
+
+	@NotBlank(message = "Pincode is required")
 	@Column(nullable = false)
 	private String pincode;
-	
+
 	private String state;
-	 
+
 	private String country;
 
 	public String getCity() {
