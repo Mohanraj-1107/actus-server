@@ -18,4 +18,6 @@ public interface SupplierRepo extends JpaRepository<Supplier, Long> {
 	boolean existsByOrg_OrgIdAndSupplierEmail(Long orgId, String supplierEmail);
 
 	List<Supplier> findByOrg_OrgId(Long orgId);
+
+	Long countByOrg_OrgId(Long orgId);
 }

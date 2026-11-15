@@ -28,4 +28,9 @@ public interface InventoryRepo extends JpaRepository<Inventory, Long> {
 	 */
 	@Query("select i from Inventory i where i.org.orgId = :orgId and i.quantity <= i.product.minimumStock")
 	List<Inventory> findLowStock(@Param("orgId") Long orgId);
+
+	@Query("select count(i) from Inventory i where i.org.orgId = :orgId and i.quantity <= i.product.minimumStock")
+	Long countLowStock(@Param("orgId") Long orgId);
+
+	Long countByOrg_OrgIdAndQuantityLessThanEqual(Long orgId, Double quantity);
 }

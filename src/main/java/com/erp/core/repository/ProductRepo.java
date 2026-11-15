@@ -21,4 +21,6 @@ public interface ProductRepo extends JpaRepository<Product, Long> {
 	boolean existsByOrg_OrgIdAndProductCode(Long orgId, String productCode);
 
 	boolean existsByOrg_OrgIdAndProductName(Long orgId, String productName);
+
+	Long countByOrg_OrgId(Long orgId);
 }

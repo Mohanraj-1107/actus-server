@@ -20,4 +20,6 @@ public interface CustomerRepo extends JpaRepository<Customer, Long> {
 	boolean existsByOrg_OrgIdAndCustomerEmail(Long orgId, String customerEmail);
 
 	List<Customer> findByOrg_OrgId(Long orgId);
+
+	Long countByOrg_OrgId(Long orgId);
 }
