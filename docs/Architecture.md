@@ -331,19 +331,30 @@ Build frontend modules in this order:
 
 ---
 
-## 8. Backend CORS Requirement
+## 8. CORS / Same-Origin Strategy
 
-The backend must allow the frontend origin. Ensure `CorsConfig` in the Spring Boot app includes:
+The API has **no Spring CORS configuration** (there is no `CorsConfig`, no
+`@CrossOrigin`, and no `app.cors.*` properties). CORS is avoided by keeping the
+browser on a single origin in every environment:
 
-```java
-registry.addMapping("/erp/api/**")
-    .allowedOrigins("http://localhost:5173")
-    .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
-    .allowedHeaders("*")
-    .allowCredentials(true);
-```
+- **Production / containers:** nginx serves the SPA and proxies `/erp/` to Spring
+  Boot (`proxy_pass http://actus-server:8080;`). The browser only ever calls its
+  own origin.
+- **Development:** the Vite dev server proxies `/erp` to `http://localhost:8080`
+  (see `vite.config.ts`) and `VITE_API_BASE=/erp/api` is a relative path, so the
+  browser stays on the Vite origin.
 
-And the `JwtFilter` must allow `OPTIONS` preflight requests through without JWT validation.
+Because the browser never makes a cross-origin request, it never enforces CORS.
+Because Spring has no `CorsConfigurationSource`, it never rejects a request with
+`403 Invalid CORS request` — even when a proxy changes the `Host`, scheme, or
+port (nginx, Cloudflare Tunnel, quick tunnels, etc.).
+
+Do not add `@CrossOrigin` or `WebMvcConfigurer#addCorsMappings` unless the
+frontend and API are intentionally split onto different origins. If that becomes
+necessary, allow only the exact public origins (never `*` with credentials).
+
+`JwtFilter` still lets `OPTIONS` requests through; that is harmless and keeps the
+API ready for a future cross-origin setup.
 
 ---
 
