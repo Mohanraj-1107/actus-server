@@ -7,8 +7,11 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -48,6 +51,17 @@ public class GlobalExceptionHandler {
 		logger.warn("Invalid request body: {}", message);
 		return ResponseEntity.badRequest().body(response);
 	}
+
+	@ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class})
+	public static ResponseEntity<ErrorResponse> handleMalformedRequest(Exception e, HttpServletRequest request) {
+		ErrorResponse response = new ErrorResponse(
+				"Malformed request or invalid parameter",
+				HttpStatus.BAD_REQUEST.value(),
+				request.getRequestURI(),
+				Instant.now());
+		logger.warn("Malformed request for {}", request.getRequestURI());
+		return ResponseEntity.badRequest().body(response);
+	}
 	
 	@ExceptionHandler(DuplicateEntityException.class)
 	public static ResponseEntity<ErrorResponse> handleDuplicateEntityException(DuplicateEntityException e,HttpServletRequest request){
@@ -77,6 +91,16 @@ public class GlobalExceptionHandler {
 		return ResponseEntity.status(HttpStatus.NOT_FOUND.value()).body(response);
 	}
 
+	@ExceptionHandler(DataIntegrityViolationException.class)
+	public static ResponseEntity<ErrorResponse> handleDataIntegrityViolationException(
+			DataIntegrityViolationException e, HttpServletRequest request) {
+		String message = "The request conflicts with existing data or related records";
+		ErrorResponse response = new ErrorResponse(
+				message, HttpStatus.CONFLICT.value(), request.getRequestURI(), Instant.now());
+		logger.warn("Data integrity conflict for {}", request.getRequestURI());
+		return ResponseEntity.status(HttpStatus.CONFLICT).body(response);
+	}
+
 	@ExceptionHandler(InvalidRefreshTokenException.class)
 	public static ResponseEntity<ErrorResponse> handleInvalidRefreshTokenException(InvalidRefreshTokenException e, HttpServletRequest request) {
 		ErrorResponse response = new ErrorResponse(e.getMessage(), HttpStatus.UNAUTHORIZED.value(), request.getRequestURI(), Instant.now());
@@ -100,7 +124,8 @@ public class GlobalExceptionHandler {
 
 	@ExceptionHandler(Exception.class)
 	public static ResponseEntity<ErrorResponse> handleGenericException(Exception e, HttpServletRequest request) {
-		ErrorResponse response = new ErrorResponse(e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR.value(), request.getRequestURI(), Instant.now());
+		ErrorResponse response = new ErrorResponse("An unexpected error occurred",
+				HttpStatus.INTERNAL_SERVER_ERROR.value(), request.getRequestURI(), Instant.now());
 		logger.error("Unexpected error: {}", e.getMessage(), e);
 		return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR.value()).body(response);
 	}

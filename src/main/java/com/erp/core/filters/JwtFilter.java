@@ -113,42 +113,42 @@ public class JwtFilter implements Filter{
 				OrgContext.setOrgId(Long.parseLong(jwtUtil.getOrgNameFromToken(accessToken)));
 			} catch (SecurityException e) {
 				PrintWriter out = setJsonResponseType(response);
-				errorResponse = new ErrorResponse("Unauthorized access - Invalid access token " + e.getMessage(),
+				errorResponse = new ErrorResponse("Unauthorized access - Invalid access token",
 						HttpStatus.UNAUTHORIZED.value(), requestUri, Instant.now()
 				);
 				out.print(toJson(errorResponse));
 				return;
 			} catch (MalformedJwtException e) {
 				PrintWriter out = setJsonResponseType(response);
-				errorResponse = new ErrorResponse("Unauthorized access - MalformedJwtException access token " + e.getMessage(),
+				errorResponse = new ErrorResponse("Unauthorized access - Invalid access token",
 						HttpStatus.UNAUTHORIZED.value(), requestUri, Instant.now()
 				);
 				out.print(toJson(errorResponse));
 				return;
 			} catch (ExpiredJwtException e) {
 				PrintWriter out = setJsonResponseType(response);
-				errorResponse = new ErrorResponse("Unauthorized access - access token expired " + e.getMessage(),
+				errorResponse = new ErrorResponse("Unauthorized access - Access token expired",
 						HttpStatus.UNAUTHORIZED.value(), requestUri, Instant.now()
 				);
 				out.print(toJson(errorResponse));
 				return;
 			} catch (UnsupportedJwtException e) {
 				PrintWriter out = setJsonResponseType(response);
-				errorResponse = new ErrorResponse("Unauthorized access - token format is unsupported " + e.getMessage(),
+				errorResponse = new ErrorResponse("Unauthorized access - Invalid access token",
 						HttpStatus.UNAUTHORIZED.value(), requestUri, Instant.now()
 				);
 				out.print(toJson(errorResponse));
 				return;
 			} catch (IllegalArgumentException e) {
 				PrintWriter out = setJsonResponseType(response);
-				errorResponse = new ErrorResponse("Unauthorized access - illegal argument exception " + e.getMessage(),
+				errorResponse = new ErrorResponse("Unauthorized access - Invalid access token",
 						HttpStatus.UNAUTHORIZED.value(), requestUri, Instant.now()
 				);
 				out.print(toJson(errorResponse));
 				return;
 			} catch (Exception e) {
 				PrintWriter out = setJsonResponseType(response);
-				errorResponse = new ErrorResponse("Unexpected error occurred while validating the access token " + e.getMessage(),
+				errorResponse = new ErrorResponse("Unauthorized access - Invalid access token",
 						HttpStatus.UNAUTHORIZED.value(), requestUri, Instant.now()
 				);
 				out.print(toJson(errorResponse));
