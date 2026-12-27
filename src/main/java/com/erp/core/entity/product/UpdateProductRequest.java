@@ -2,13 +2,16 @@ package com.erp.core.entity.product;
 
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 public class UpdateProductRequest {
 
+	@NotBlank(message = "Product code cannot be blank")
 	@Size(min = 1, max = 50, message = "Product code must be between 1 and 50 characters")
 	private String productCode;
 
+	@NotBlank(message = "Product name cannot be blank")
 	@Size(min = 1, max = 100, message = "Product name must be between 1 and 100 characters")
 	private String productName;
 

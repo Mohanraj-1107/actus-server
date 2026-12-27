@@ -13,8 +13,7 @@ public class UpdateSaleRequest {
 	private Instant purchasedDate;
 
 	@Size(min = 1, max = 150, message = "Sale must contain between 1 and 150 items")
-	@Valid
-	private List<SaleItemRequest> items;
+	private List<@Valid SaleItemRequest> items;
 
 	public Long getCustomerId() {
 		return customerId;

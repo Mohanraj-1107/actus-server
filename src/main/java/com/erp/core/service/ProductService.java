@@ -31,6 +31,7 @@ public class ProductService {
 		this.inventoryRepo = inventoryRepo;
 	}
 
+	@Transactional
 	public ProductResponse createProduct(Long orgId, CreateProductRequest request) {
 		Organization org = organizationRepo.findById(orgId)
 				.orElseThrow(() -> new EntityNotFoundException("Organization not found"));

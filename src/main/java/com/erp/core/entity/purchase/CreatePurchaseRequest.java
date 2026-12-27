@@ -13,8 +13,7 @@ public class CreatePurchaseRequest {
 
 	@NotEmpty(message = "At least one item is required")
 	@Size(min = 1, max = 150, message = "Purchase must contain between 1 and 150 items")
-	@Valid
-	private List<PurchaseItemRequest> items;
+	private List<@Valid PurchaseItemRequest> items;
 
 	public Long getSupplierId() {
 		return supplierId;

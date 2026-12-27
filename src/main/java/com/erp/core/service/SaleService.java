@@ -191,7 +191,7 @@ public class SaleService {
 
 		// Validate sufficient inventory for each item before confirming
 		for (SalesItems item : sale.getItems()) {
-			inventoryRepo.findByOrg_OrgIdAndProduct_ProductId(orgId, item.getProduct().getProductId())
+			inventoryRepo.findForUpdateByOrgAndProduct(orgId, item.getProduct().getProductId())
 					.ifPresentOrElse(
 							inventory -> {
 								if (inventory.getQuantity() < item.getQuantity()) {
@@ -258,7 +258,7 @@ public class SaleService {
 	}
 
 	private void decreaseInventory(Long orgId, Long productId, double quantity) {
-		inventoryRepo.findByOrg_OrgIdAndProduct_ProductId(orgId, productId)
+		inventoryRepo.findForUpdateByOrgAndProduct(orgId, productId)
 				.ifPresentOrElse(
 						inventory -> {
 							double newQty = inventory.getQuantity() - quantity;
@@ -276,7 +276,7 @@ public class SaleService {
 	}
 
 	private void increaseInventory(Long orgId, Long productId, double quantity) {
-		inventoryRepo.findByOrg_OrgIdAndProduct_ProductId(orgId, productId)
+		inventoryRepo.findForUpdateByOrgAndProduct(orgId, productId)
 				.ifPresentOrElse(
 						inventory -> {
 							inventory.setQuantity(inventory.getQuantity() + quantity);

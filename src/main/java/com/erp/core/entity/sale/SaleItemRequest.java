@@ -19,11 +19,11 @@ public class SaleItemRequest {
 	@Max(value = 10000000, message = "Unit price cannot exceed 10,000,000")
 	private double unitPrice;
 
-	@DecimalMin(value = "0.0", inclusive = false, message = "Tax rate cannot be negative")
+	@DecimalMin(value = "0.0", message = "Tax rate cannot be negative")
 	@DecimalMax(value = "100.0", message = "Tax rate cannot exceed 100")
 	private double taxRate = 0.0;
 
-	@DecimalMin(value = "0.0", inclusive = false, message = "Discount rate cannot be negative")
+	@DecimalMin(value = "0.0", message = "Discount rate cannot be negative")
 	@DecimalMax(value = "100.0", message = "Discount rate cannot exceed 100")
 	private double discountRate = 0.0;
 

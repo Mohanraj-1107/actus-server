@@ -14,7 +14,7 @@ import jakarta.validation.Valid;
 public class CreateOrgRequest {
 	
 	@NotBlank(message="OrgName is required")
-	@Size(min = 5, max =100, message = "orgname must be between 8 and 64 characters")
+	@Size(min = 5, max = 100, message = "Organization name must be between 5 and 100 characters")
 	private String orgName;
 	
 	@NotBlank(message="Email is required")
@@ -27,8 +27,7 @@ public class CreateOrgRequest {
 	
 	@NotNull(message="Address is required")
 	@NotEmpty(message = "At least one address is required")
-	@Valid
-	private List<Address> address;
+	private List<@Valid Address> address;
 	
 	@NotBlank(message="Mobile No is required")
 	@Pattern(

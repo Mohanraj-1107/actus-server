@@ -68,7 +68,7 @@ public class RefreshTokenService {
 		if (rawToken == null || rawToken.isBlank()) {
 			throw new InvalidRefreshTokenException("Refresh token is missing");
 		}
-		RefreshToken stored = refreshTokenRepo.findByTokenHash(hash(rawToken))
+		RefreshToken stored = refreshTokenRepo.findForUpdateByTokenHash(hash(rawToken))
 				.orElseThrow(() -> new InvalidRefreshTokenException("Invalid refresh token"));
 
 		if (stored.getRevokedAt() != null) {

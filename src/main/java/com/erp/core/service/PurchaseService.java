@@ -237,7 +237,7 @@ public class PurchaseService {
 	}
 
 	private void increaseInventory(Long orgId, Long productId, double quantity) {
-		inventoryRepo.findByOrg_OrgIdAndProduct_ProductId(orgId, productId)
+		inventoryRepo.findForUpdateByOrgAndProduct(orgId, productId)
 				.ifPresentOrElse(
 						inventory -> {
 							inventory.setQuantity(inventory.getQuantity() + quantity);
@@ -250,7 +250,7 @@ public class PurchaseService {
 	}
 
 	private void decreaseInventory(Long orgId, Long productId, double quantity) {
-		inventoryRepo.findByOrg_OrgIdAndProduct_ProductId(orgId, productId)
+		inventoryRepo.findForUpdateByOrgAndProduct(orgId, productId)
 				.ifPresentOrElse(
 						inventory -> {
 							double newQty = inventory.getQuantity() - quantity;

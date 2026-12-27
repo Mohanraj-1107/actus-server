@@ -4,6 +4,7 @@ import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import com.erp.core.entity.inventory.Inventory;
 import com.erp.core.entity.inventory.InventoryResponse;
 import com.erp.core.entity.product.Product;
@@ -29,19 +30,22 @@ public class InventoryService {
 		return toResponse(inventory);
 	}
 
+	@Transactional
 	public InventoryResponse addStock(long orgId, long productId, double quantity) {
 		Product product = findProduct(orgId, productId);
 		validateQuantity(quantity);
-		Inventory inventory = findOrCreateInventory(product);
+		Inventory inventory = inventoryRepo.findForUpdateByOrgAndProduct(orgId, productId)
+				.orElseGet(() -> findOrCreateInventory(product));
 		inventory.setQuantity(inventory.getQuantity() + quantity);
 		return toResponse(inventoryRepo.save(inventory));
 	}
 
+	@Transactional
 	public InventoryResponse removeStock(long orgId, long productId, double quantity) {
 		Product product = findProduct(orgId, productId);
 		validateQuantity(quantity);
 		Inventory inventory = inventoryRepo
-				.findByOrg_OrgIdAndProduct_ProductId(orgId, productId)
+				.findForUpdateByOrgAndProduct(orgId, productId)
 				.orElseThrow(() -> new EntityNotFoundException("Inventory not found"));
 		if (inventory.getQuantity() - quantity < 0) {
 			throw new IllegalArgumentException("Cannot remove more stock than available");
@@ -79,7 +83,7 @@ public class InventoryService {
 	}
 
 	private void validateQuantity(double quantity) {
-		if (quantity <= 0) {
+		if (!Double.isFinite(quantity) || quantity <= 0) {
 			throw new IllegalArgumentException("Quantity must be greater than zero");
 		}
 	}

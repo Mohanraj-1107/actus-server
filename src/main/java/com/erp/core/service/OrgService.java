@@ -7,6 +7,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.erp.core.common.JwtUtils;
 import com.erp.core.entity.common.AuthResult;
@@ -18,8 +19,8 @@ import com.erp.core.entity.organization.Organization;
 import com.erp.core.exception.DuplicateEntityException;
 import com.erp.core.exception.InvalidPathVariableException;
 import com.erp.core.exception.LoginFailedException;
-import com.erp.core.exception.OrgNotFoundException;
 import com.erp.core.exception.RequestBodyNullException;
+import com.erp.core.exception.RefreshTokenReuseException;
 import com.erp.core.repository.OrganizationRepo;
 
 @Service
@@ -83,13 +84,13 @@ public class OrgService {
 			throw new RequestBodyNullException("Request body is null for login request");
 		}
 		Organization org = orgRepo.findByOrgEmail(loginRequest.getOrgEmail())
-				.orElseThrow(() -> new OrgNotFoundException("No org found with provided email , kindly enter valid email"));
+				.orElseThrow(() -> new LoginFailedException("Email or password is incorrect"));
 		LoginResponse response = new LoginResponse();
 		if (!passwordEncoder.matches(loginRequest.getPassword(), org.getOrgPassword())) {
 			response.setMessage("Login failed : Provided password is incorrect");
 			response.setOrgId(null);
 			response.setStatus("failed");
-			throw new LoginFailedException("Entered password is incorrect");
+			throw new LoginFailedException("Email or password is incorrect");
 		}
 
 		String accessToken = jwtUtils.generateAccessToken(org.getOrgId() + "");
@@ -102,6 +103,7 @@ public class OrgService {
 		return new AuthResult(response, accessToken, refreshToken);
 	}
 
+	@Transactional(noRollbackFor = RefreshTokenReuseException.class)
 	public AuthResult refresh(String rawRefreshToken) throws Exception {
 		com.erp.core.entity.common.RefreshToken storedToken = refreshTokenService.validateAndGet(rawRefreshToken);
 		Organization org = storedToken.getOrg();

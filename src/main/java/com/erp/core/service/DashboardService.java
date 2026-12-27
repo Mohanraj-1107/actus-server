@@ -142,7 +142,7 @@ public class DashboardService {
 				.toList();
 
 		return new DashboardInventoryOverviewResponse(
-				lowStock.size() + outOfStockCount,
+				asLong(inventoryRepo.countByOrg_OrgId(orgId)),
 				lowStockCount,
 				outOfStockCount,
 				lowStockProducts

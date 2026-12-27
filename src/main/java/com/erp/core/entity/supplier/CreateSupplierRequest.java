@@ -4,6 +4,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -20,6 +21,7 @@ public class CreateSupplierRequest {
 
 	@NotBlank(message = "Mobile number is required")
 	@Size(min = 10, max = 15, message = "Mobile number must be between 10 and 15 digits")
+	@Pattern(regexp = "^\\d{10,15}$", message = "Mobile number must contain digits only")
 	private String mobileNo;
 
 	@NotBlank(message = "GST number is required")
@@ -28,8 +30,7 @@ public class CreateSupplierRequest {
 
 	@NotNull(message = "Address is required")
 	@NotEmpty(message = "At least one address is required")
-	@Valid
-	private List<AddressRequest> address = new java.util.ArrayList<>();
+	private List<@Valid AddressRequest> address = new java.util.ArrayList<>();
 
 	public String getSupplierName() {
 		return supplierName;

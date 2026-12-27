@@ -8,9 +8,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import com.erp.core.common.OrgContext;
 import com.erp.core.entity.organization.CreateOrgRequest;
 import com.erp.core.entity.organization.GetOrgResponse;
 import com.erp.core.entity.organization.Organization;
+import com.erp.core.exception.EntityNotFoundException;
 import com.erp.core.service.OrgService;
 import jakarta.validation.Valid;
 
@@ -26,6 +28,9 @@ public class OrgController {
 	
 	@GetMapping("/{orgId}")
 	public ResponseEntity<GetOrgResponse> getOrgDetails(@PathVariable Long orgId)throws Exception{
+		if (OrgContext.currentOrgId() != orgId) {
+			throw new EntityNotFoundException("Organization not found");
+		}
 	   return ResponseEntity.ok(orgService.getOrgDetails(orgId));
 	}
 	
