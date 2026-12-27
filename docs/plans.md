@@ -115,20 +115,15 @@ This file tracks the project roadmap, current module status, next steps, and pro
 
 ## 5. Verification (completed)
 - `./mvnw compile` — BUILD SUCCESS
-- `./mvnw test` — BUILD SUCCESS (context load test passes)
-- Manual smoke test against running app + MySQL:
-  - Inventory: auto-create → add → remove → low-stock trigger → remove-over-available rejected (400) → qty ≤ 0 rejected (400) → cross-org access → 404 → no auth → 401
-  - Customer: create → get → paginated list → partial update → duplicate email → 400 → delete → 204 → 404
-  - Supplier: create → get → paginated list → partial update → duplicate email → 400 → delete → 204 → 404
-  - Purchase: create draft → complete (inventory +10) → cancel completed (inventory −10) → double cancel (400) → delete cancelled (400)
+- Targeted unit tests cover item validation, tenant profile access, and dashboard inventory counts.
+- The full `./mvnw test` suite includes a Spring context test and requires MySQL on `localhost:3306`; it must be run in an environment with the database available.
 
 ### Request validation (completed)
 - Bean Validation constraints added to all create/update request DTOs (Organization, Product, Customer, Supplier, Purchase, Sale, Inventory, Login).
 - Purchase/Sales item collections: min 1 / max 150 items, nested `@Valid` item validation (quantity/unitPrice > 0, tax/discount 0–100).
 - Numeric, string-length, email, and pattern constraints applied per field purpose.
 - `LoginController.login` now uses `@Valid @RequestBody`.
-- 82 unit tests covering min/max/collection/null/nested-item validation — all pass.
-- `./mvnw clean package` — BUILD SUCCESS (83 tests total).
+- Validation constraints are applied to nested request collections and should be covered by targeted validation tests.
 
 ## 6. Next Implementation Plans (Priority Order)
 

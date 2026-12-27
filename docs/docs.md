@@ -111,6 +111,7 @@ Dashboard rules:
 - All endpoints are org-scoped and require a valid JWT access token
 - Read-only aggregation over existing entities; no new tables
 - Amounts are summed only for COMPLETED records in the KPI totals; per-status `amount` is returned for every status in the sales/purchases breakdowns (frontend `ChartLegendItem` supports percentage & amount modes)
+- Inventory `totalStockItems` is the count of inventory records; out-of-stock products are already included in low-stock products when they meet the minimum-stock threshold.
 
 ### Organization management
 Endpoints:
@@ -189,18 +190,15 @@ Main properties:
 - `cookie.secure` (`COOKIE_SECURE`, default false)
 
 Profiles:
-- `dev`: MySQL `localhost:3306/erp`, `ddl-auto=update`, SQL logging enabled
-- `prod`: production datasource and secure cookie settings; verify before deployment
+- `dev`: MySQL `localhost:3306/erp`, `ddl-auto=none`, Flyway migrations enabled, SQL logging enabled
+- `prod`: requires `DB_USERNAME`, `DB_PASSWORD`, and a strong `JWT_SECRET_KEY`; cookies are secure and Hibernate validates the Flyway-managed schema
 
 ## Known Gaps / Work in Progress
 
-- Only Organization and Product have full controller/service/repository flows.
-- `Inventory` lacks complete entity/service/controller implementation.
-- `Supplier` lacks repositories/services/controllers. (`Supplier` module is complete; `Purchase` remains.)
-- `Purchase` and `Sale` are empty placeholders.
-- `Product` hard delete is currently used; soft delete may be better later.
-- `OrgService` still throws checked `InvalidPathVariableException` in some places.
-- Integration tests are minimal (context load only).
+- Product, customer, supplier, inventory, purchase, sale, and dashboard modules have controller/service/repository flows.
+- Product, customer, and supplier deletion is hard delete; records referenced by transactions cannot be deleted and return a conflict response.
+- Prices and totals currently use floating-point types; financial rounding/precision should be reviewed before production accounting use.
+- Automated database/integration coverage remains limited. The context-load test requires MySQL; targeted unit tests do not.
 
 ## Suggested Next Steps
 
